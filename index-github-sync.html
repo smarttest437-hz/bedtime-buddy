@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bedtime Buddy - Enhanced</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Arial', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 30px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      color: #667eea;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-selector {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .profile-btn {
+      background: #f0f0f0;
+      border: 2px solid #667eea;
+      padding: 8px 15px;
+      margin: 5px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .profile-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 15px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 2rem;
+      padding: 10px;
+      background: #fff3cd;
+      border-radius: 50%;
+      border: 2px solid #ffc107;
+      opacity: 0.3;
+      transition: all 0.3s;
+    }
+
+    .badge.earned {
+      opacity: 1;
+      animation: wiggle 0.5s;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    .task-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .task-card.completed {
+      background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+      opacity: 0.7;
+    }
+
+    .task-emoji {
+      font-size: 3rem;
+    }
+
+    .task-info {
+      flex: 1;
+    }
+
+    .task-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .task-duration {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .task-check {
+      font-size: 2rem;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .task-screen {
+      text-align: center;
+    }
+
+    .big-emoji {
+      font-size: 8rem;
+      margin: 30px 0;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .timer {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #667eea;
+      margin: 20px 0;
+    }
+
+    .timer.warning {
+      color: #ff6b6b;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      transition: width 1s linear;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-small {
+      padding: 8px 15px;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    }
+
+    .celebration {
+      text-align: center;
+    }
+
+    .celebration h2 {
+      font-size: 3rem;
+      color: #667eea;
+      margin: 20px 0;
+    }
+
+    .confetti {
+      font-size: 5rem;
+      animation: spin 2s infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .settings-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      font-size: 1.5rem;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .back-btn {
+      background: #e0e0e0;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .task-editor {
+      margin: 20px 0;
+    }
+
+    .task-edit-item {
+      background: #f8f9fa;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task-edit-item input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .emoji-picker {
+      font-size: 2rem;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .emoji-option {
+      font-size: 2rem;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .emoji-option:hover {
+      background: #f0f0f0;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .new-badge-notification {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      z-index: 2000;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .new-badge-notification.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .new-badge-notification .badge-big {
+      font-size: 5rem;
+      animation: wiggle 0.5s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+      <div class="header">
+        <h1>🌙 The fun Bedtime</h1>
+      </div>
+
+      <!-- Profile Selector -->
+      <div class="profile-selector" id="profileSelector"></div>
+
+      <!-- Badges -->
+      <div class="badges" id="badgesDisplay"></div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="pointsDisplay">0</div>
+          <div class="stat-label">⭐ Points</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="streakDisplay">0</div>
+          <div class="stat-label">🔥 Streak</div>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <!-- Task Screen -->
+    <div id="taskScreen" class="screen task-screen">
+      <button class="back-btn" onclick="backToHome()">← Back</button>
+
+      <div class="big-emoji" id="taskEmoji">🪥</div>
+      <h2 id="taskTitle">Brush Teeth</h2>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="timer" id="timerDisplay">2:00</div>
+
+      <button class="btn btn-success" onclick="completeTask()">✓ Mark Complete</button>
+      <button class="btn btn-secondary" onclick="skipTask()">Skip</button>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div id="celebrationScreen" class="screen celebration">
+      <div class="confetti">🎉</div>
+      <h2>Amazing Job!</h2>
+      <div class="big-emoji">⭐</div>
+      <p style="font-size: 1.5rem; margin: 20px 0;">
+        You earned <span id="pointsEarned" style="color: #667eea; font-weight: bold;">4</span> points!
+      </p>
+      <p style="font-size: 1.2rem; color: #666;">
+        Streak: <span id="celebrationStreak" style="color: #ff6b6b; font-weight: bold;">1</span> days 🔥
+      </p>
+      <button class="btn" onclick="resetRoutine()">Start Tomorrow</button>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen">
+      <button class="back-btn" onclick="toggleSettings()">← Back</button>
+      <h2 style="color: #667eea; margin-bottom: 20px;">⚙️ Parent Settings</h2>
+
+      <!-- Profile Management -->
+      <div style="margin-bottom: 30px;">
+        <h3 style="margin-bottom: 10px;">👨‍👩‍👧‍👦 Profiles</h3>
+        <div id="profileManager"></div>
+        <button class="btn btn-small" onclick="addProfile()">+ Add Profile</button>
+      </div>
+
+      <!-- Task Editor -->
+      <div style="margin-bottom: 30px;">
+        <h3 style="margin-bottom: 10px;">📝 Edit Tasks</h3>
+        <div id="taskEditor" class="task-editor"></div>
+        <button class="btn btn-small" onclick="addTask()">+ Add Task</button>
+      </div>
+
+      <!-- Controls -->
+      <div style="margin-top: 20px;">
+        <button class="btn btn-small btn-secondary" onclick="resetPoints()">Reset Points</button>
+        <button class="btn btn-small btn-secondary" onclick="resetStreak()">Reset Streak</button>
+        <button class="btn btn-small btn-secondary" id="soundToggle" onclick="toggleSound()">🔊 Sound On</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emoji Picker Modal -->
+  <div id="emojiModal" class="modal">
+    <div class="modal-content">
+      <h3 style="text-align: center; margin-bottom: 15px;">Pick an Emoji</h3>
+      <div class="emoji-grid" id="emojiGrid"></div>
+      <button class="btn btn-small btn-secondary" onclick="closeEmojiPicker()" style="width: 100%;">Cancel</button>
+    </div>
+  </div>
+
+  <!-- New Badge Notification -->
+  <div id="badgeNotification" class="new-badge-notification">
+    <div class="badge-big" id="newBadgeEmoji">🏆</div>
+    <h3 style="color: #667eea; margin: 10px 0;">New Badge Earned!</h3>
+    <p id="badgeName" style="color: #666;">First Night</p>
+  </div>
+
+  <script>
+    // Sound effects enabled
+    let soundEnabled = true;
+
+    // Available emojis for tasks
+    const emojis = ['🪥', '🛁', '👕', '📖', '🧸', '🎵', '🥛', '💤', '🌙', '⭐', '🎨', '🎮', '🧩', '🏃', '🥗', '🍎'];
+
+    // Badge definitions
+    const badgeDefinitions = [
+      { id: 'first_night', emoji: '🏆', name: 'First Night', requirement: 1 },
+      { id: 'week_warrior', emoji: '⭐', name: 'Week Warrior', requirement: 7 },
+      { id: 'month_master', emoji: '👑', name: 'Month Master', requirement: 30 },
+      { id: 'point_collector', emoji: '💎', name: 'Point Collector', requirement: 100 },
+      { id: 'perfect_week', emoji: '🔥', name: 'Perfect Week', requirement: 7 }
+    ];
+
+    // Default tasks
+    const defaultTasks = [
+      { id: 2, name: "Shower", emoji: "🛁", duration_minutes: 5, completed: false },
+      { id: 3, name: "Put on Pajamas", emoji: "👕", duration_minutes: 1, completed: false },
+      { id: 1, name: "Brush Teeth", emoji: "🪥", duration_minutes: 2, completed: false },
+      { id: 4, name: "Read Story", emoji: "📖", duration_minutes: 5, completed: false }
+    ];
+
+    // Load data
+    let allData = JSON.parse(localStorage.getItem('bedtimeDataMulti')) || {
+      profiles: {
+        'default': {
+          name: 'My Child',
+          tasks: defaultTasks,
+          points: 0,
+          streak: 0,
+          badges: [],
+          lastCompleted: null
+        }
+      },
+      currentProfile: 'default',
+      soundEnabled: true
+    };
+
+    let currentProfile = allData.currentProfile;
+    let data = allData.profiles[currentProfile];
+    soundEnabled = allData.soundEnabled !== false;
+
+    let currentTaskIndex = -1;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    let editingTaskId = null;
+
+    // Web Audio API for sounds
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(frequency, duration, type = 'sine') {
+      if (!soundEnabled) return;
+
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+
+      oscillator.frequency.value = frequency;
+      oscillator.type = type;
+
+      gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + duration);
+    }
+
+    function playCompleteSound() {
+      playTone(523.25, 0.1); // C
+      setTimeout(() => playTone(659.25, 0.1), 100); // E
+      setTimeout(() => playTone(783.99, 0.2), 200); // G
+    }
+
+    function playCelebrationSound() {
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+      notes.forEach((note, i) => {
+        setTimeout(() => playTone(note, 0.15), i * 100);
+      });
+    }
+
+    function playTickSound() {
+      playTone(800, 0.05, 'square');
+    }
+
+    // Initialize
+    function init() {
+      checkNewDay();
+      renderProfiles();
+      renderTasks();
+      updateStats();
+      renderBadges();
+      updateSoundButton();
+    }
+
+    function checkNewDay() {
+      const today = new Date().toDateString();
+
+      // Initialize currentDate if it doesn't exist
+      if (!data.currentDate) {
+        data.currentDate = today;
+        saveData();
+      }
+
+      // Only reset if it's actually a different day
+      if (data.currentDate !== today) {
+        data.tasks.forEach(task => task.completed = false);
+        data.currentDate = today;
+        saveData();
+      }
+    }
+
+    function renderProfiles() {
+      const selector = document.getElementById('profileSelector');
+      selector.innerHTML = '';
+
+      Object.keys(allData.profiles).forEach(profileId => {
+        const profile = allData.profiles[profileId];
+        const btn = document.createElement('button');
+        btn.className = 'profile-btn' + (profileId === currentProfile ? ' active' : '');
+        btn.textContent = profile.name;
+        btn.onclick = () => switchProfile(profileId);
+        selector.appendChild(btn);
+      });
+    }
+
+    function switchProfile(profileId) {
+      // Save current profile before switching
+      saveData();
+
+      currentProfile = profileId;
+      allData.currentProfile = profileId;
+      data = allData.profiles[profileId];
+
+      // Render without calling init to avoid checkNewDay
+      renderProfiles();
+      renderTasks();
+      updateStats();
+      renderBadges();
+    }
+
+    function renderTasks() {
+      const taskList = document.getElementById('taskList');
+      taskList.innerHTML = '';
+
+      data.tasks.forEach((task, index) => {
+        const card = document.createElement('div');
+        card.className = 'task-card' + (task.completed ? ' completed' : '');
+        card.onclick = () => startTask(index);
+
+        card.innerHTML = `
+          <div class="task-emoji">${task.emoji}</div>
+          <div class="task-info">
+            <div class="task-name">${task.name}</div>
+            <div class="task-duration">⏱️ ${task.duration_minutes} min</div>
+          </div>
+          <div class="task-check">${task.completed ? '✓' : '○'}</div>
+        `;
+
+        taskList.appendChild(card);
+      });
+    }
+
+    function updateStats() {
+      document.getElementById('pointsDisplay').textContent = data.points;
+      document.getElementById('streakDisplay').textContent = data.streak;
+    }
+
+    function renderBadges() {
+      const container = document.getElementById('badgesDisplay');
+      container.innerHTML = '';
+
+      badgeDefinitions.forEach(badge => {
+        const div = document.createElement('div');
+        div.className = 'badge' + (data.badges.includes(badge.id) ? ' earned' : '');
+        div.textContent = badge.emoji;
+        div.title = badge.name;
+        container.appendChild(div);
+      });
+    }
+
+    function checkBadges() {
+      let newBadges = [];
+
+      // First night badge
+      if (data.streak >= 1 && !data.badges.includes('first_night')) {
+        data.badges.push('first_night');
+        newBadges.push(badgeDefinitions.find(b => b.id === 'first_night'));
+      }
+
+      // Week warrior
+      if (data.streak >= 7 && !data.badges.includes('week_warrior')) {
+        data.badges.push('week_warrior');
+        newBadges.push(badgeDefinitions.find(b => b.id === 'week_warrior'));
+      }
+
+      // Month master
+      if (data.streak >= 30 && !data.badges.includes('month_master')) {
+        data.badges.push('month_master');
+        newBadges.push(badgeDefinitions.find(b => b.id === 'month_master'));
+      }
+
+      // Point collector
+      if (data.points >= 100 && !data.badges.includes('point_collector')) {
+        data.badges.push('point_collector');
+        newBadges.push(badgeDefinitions.find(b => b.id === 'point_collector'));
+      }
+
+      // Show badge notifications
+      newBadges.forEach((badge, i) => {
+        setTimeout(() => showBadgeNotification(badge), i * 2000);
+      });
+
+      renderBadges();
+    }
+
+    function showBadgeNotification(badge) {
+      const notification = document.getElementById('badgeNotification');
+      document.getElementById('newBadgeEmoji').textContent = badge.emoji;
+      document.getElementById('badgeName').textContent = badge.name;
+      notification.classList.add('show');
+
+      playTone(1046.50, 0.3);
+
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    function startTask(index) {
+      currentTaskIndex = index;
+      const task = data.tasks[index];
+
+      showScreen('taskScreen');
+      document.getElementById('taskEmoji').textContent = task.emoji;
+      document.getElementById('taskTitle').textContent = task.name;
+
+      remainingSeconds = task.duration_minutes * 60;
+      updateTimer();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimer();
+
+        // Tick sound every 10 seconds in last minute
+        if (remainingSeconds <= 60 && remainingSeconds % 10 === 0 && remainingSeconds > 0) {
+          playTickSound();
+        }
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          playCompleteSound();
+        }
+      }, 1000);
+    }
+
+    function updateTimer() {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      const timerEl = document.getElementById('timerDisplay');
+      timerEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+      if (remainingSeconds <= 30 && remainingSeconds > 0) {
+        timerEl.classList.add('warning');
+      } else {
+        timerEl.classList.remove('warning');
+      }
+
+      const task = data.tasks[currentTaskIndex];
+      const totalSeconds = task.duration_minutes * 60;
+      const progress = ((totalSeconds - remainingSeconds) / totalSeconds) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    function completeTask() {
+      if (currentTaskIndex === -1) return;
+
+      clearInterval(timerInterval);
+
+      data.tasks[currentTaskIndex].completed = true;
+      data.points += 1;
+
+      saveData();
+      playCompleteSound();
+
+      const allDone = data.tasks.every(task => task.completed);
+
+      if (allDone) {
+        const today = new Date().toDateString();
+        data.streak += 1;
+        data.lastCompleted = today;
+        saveData();
+
+        checkBadges();
+        showCelebration();
+      } else {
+        backToHome();
+      }
+    }
+
+    function skipTask() {
+      clearInterval(timerInterval);
+      backToHome();
+    }
+
+    function showCelebration() {
+      document.getElementById('pointsEarned').textContent = data.tasks.length;
+      document.getElementById('celebrationStreak').textContent = data.streak;
+      showScreen('celebrationScreen');
+      playCelebrationSound();
+    }
+
+    function resetRoutine() {
+      data.tasks.forEach(task => task.completed = false);
+      saveData();
+      backToHome();
+    }
+
+    function backToHome() {
+      clearInterval(timerInterval);
+      showScreen('homeScreen');
+      renderTasks();
+      updateStats();
+    }
+
+    function toggleSettings() {
+      const settingsScreen = document.getElementById('settingsScreen');
+      if (settingsScreen.classList.contains('active')) {
+        showScreen('homeScreen');
+      } else {
+        renderTaskEditor();
+        renderProfileManager();
+        showScreen('settingsScreen');
+      }
+    }
+
+    function renderTaskEditor() {
+      const editor = document.getElementById('taskEditor');
+      editor.innerHTML = '';
+
+      data.tasks.forEach((task, index) => {
+        const item = document.createElement('div');
+        item.className = 'task-edit-item';
+        item.innerHTML = `
+          <span class="emoji-picker" onclick="selectEmoji(${task.id})">${task.emoji}</span>
+          <input type="text" value="${task.name}" onchange="updateTaskName(${task.id}, this.value)" placeholder="Task name">
+          <input type="number" value="${task.duration_minutes}" min="1" max="60" onchange="updateTaskDuration(${task.id}, this.value)">
+          <button class="btn btn-small btn-danger" onclick="deleteTask(${task.id})">🗑️</button>
+        `;
+        editor.appendChild(item);
+      });
+    }
+
+    function renderProfileManager() {
+      const manager = document.getElementById('profileManager');
+      manager.innerHTML = '';
+
+      Object.keys(allData.profiles).forEach(profileId => {
+        const profile = allData.profiles[profileId];
+        const item = document.createElement('div');
+        item.className = 'task-edit-item';
+        item.innerHTML = `
+          <input type="text" value="${profile.name}" onchange="updateProfileName('${profileId}', this.value)" placeholder="Profile name">
+          <button class="btn btn-small btn-danger" onclick="deleteProfile('${profileId}')" ${Object.keys(allData.profiles).length === 1 ? 'disabled' : ''}>🗑️</button>
+        `;
+        manager.appendChild(item);
+      });
+    }
+
+    function selectEmoji(taskId) {
+      editingTaskId = taskId;
+      const modal = document.getElementById('emojiModal');
+      const grid = document.getElementById('emojiGrid');
+      grid.innerHTML = '';
+
+      emojis.forEach(emoji => {
+        const option = document.createElement('div');
+        option.className = 'emoji-option';
+        option.textContent = emoji;
+        option.onclick = () => {
+          updateTaskEmoji(taskId, emoji);
+          closeEmojiPicker();
+        };
+        grid.appendChild(option);
+      });
+
+      modal.classList.add('active');
+    }
+
+    function closeEmojiPicker() {
+      document.getElementById('emojiModal').classList.remove('active');
+    }
+
+    function updateTaskEmoji(taskId, emoji) {
+      const task = data.tasks.find(t => t.id === taskId);
+      if (task) {
+        task.emoji = emoji;
+        saveData();
+        renderTaskEditor();
+      }
+    }
+
+    function updateTaskName(taskId, name) {
+      const task = data.tasks.find(t => t.id === taskId);
+      if (task) {
+        task.name = name;
+        saveData();
+      }
+    }
+
+    function updateTaskDuration(taskId, duration) {
+      const task = data.tasks.find(t => t.id === taskId);
+      if (task) {
+        task.duration_minutes = parseInt(duration);
+        saveData();
+      }
+    }
+
+    function deleteTask(taskId) {
+      if (confirm('Delete this task?')) {
+        data.tasks = data.tasks.filter(t => t.id !== taskId);
+        saveData();
+        renderTaskEditor();
+      }
+    }
+
+    function addTask() {
+      const newId = Math.max(...data.tasks.map(t => t.id), 0) + 1;
+      data.tasks.push({
+        id: newId,
+        name: "New Task",
+        emoji: "⭐",
+        duration_minutes: 5,
+        completed: false
+      });
+      saveData();
+      renderTaskEditor();
+    }
+
+    function addProfile() {
+      const name = prompt('Enter profile name:');
+      if (name) {
+        const newId = 'profile_' + Date.now();
+        allData.profiles[newId] = {
+          name: name,
+          tasks: JSON.parse(JSON.stringify(defaultTasks)),
+          points: 0,
+          streak: 0,
+          badges: [],
+          lastCompleted: null
+        };
+        saveData();
+        renderProfileManager();
+        renderProfiles();
+      }
+    }
+
+    function updateProfileName(profileId, name) {
+      allData.profiles[profileId].name = name;
+      saveData();
+      renderProfiles();
+    }
+
+    function deleteProfile(profileId) {
+      if (Object.keys(allData.profiles).length === 1) {
+        alert('Cannot delete the last profile!');
+        return;
+      }
+
+      if (confirm('Delete this profile?')) {
+        delete allData.profiles[profileId];
+        if (currentProfile === profileId) {
+          currentProfile = Object.keys(allData.profiles)[0];
+          allData.currentProfile = currentProfile;
+          data = allData.profiles[currentProfile];
+        }
+        saveData();
+        renderProfileManager();
+        renderProfiles();
+      }
+    }
+
+    function resetPoints() {
+      if (confirm('Reset all points?')) {
+        data.points = 0;
+        saveData();
+        updateStats();
+      }
+    }
+
+    function resetStreak() {
+      if (confirm('Reset streak?')) {
+        data.streak = 0;
+        saveData();
+        updateStats();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      allData.soundEnabled = soundEnabled;
+      saveData();
+      updateSoundButton();
+
+      if (soundEnabled) {
+        playTone(523.25, 0.1);
+      }
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('soundToggle');
+      btn.textContent = soundEnabled ? '🔊 Sound On' : '🔇 Sound Off';
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    function saveData() {
+      allData.profiles[currentProfile] = data;
+      localStorage.setItem('bedtimeDataMulti', JSON.stringify(allData));
+    }
+
+    // Initialize
+    init();
+  </script>
+</body>
+</html>

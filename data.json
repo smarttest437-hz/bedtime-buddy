@@ -1,0 +1,44 @@
+{
+  "profiles": {
+    "default": {
+      "name": "My Child",
+      "tasks": [
+        {
+          "id": 2,
+          "name": "Shower",
+          "emoji": "🛁",
+          "duration_minutes": 5,
+          "completed": false
+        },
+        {
+          "id": 3,
+          "name": "Put on Pajamas",
+          "emoji": "👕",
+          "duration_minutes": 1,
+          "completed": false
+        },
+        {
+          "id": 1,
+          "name": "Brush Teeth",
+          "emoji": "🪥",
+          "duration_minutes": 2,
+          "completed": false
+        },
+        {
+          "id": 4,
+          "name": "Read Story",
+          "emoji": "📖",
+          "duration_minutes": 5,
+          "completed": false
+        }
+      ],
+      "points": 0,
+      "streak": 0,
+      "badges": [],
+      "lastCompleted": null,
+      "currentDate": null
+    }
+  },
+  "currentProfile": "default",
+  "soundEnabled": true
+}
