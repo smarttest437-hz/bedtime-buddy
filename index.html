@@ -608,8 +608,18 @@
 
     function checkNewDay() {
       const today = new Date().toDateString();
-      if (data.lastCompleted !== today) {
+
+      // Initialize currentDate if it doesn't exist
+      if (!data.currentDate) {
+        data.currentDate = today;
+        saveData();
+      }
+
+      // Only reset if it's actually a different day
+      if (data.currentDate !== today) {
         data.tasks.forEach(task => task.completed = false);
+        data.currentDate = today;
+        saveData();
       }
     }
 
@@ -628,11 +638,18 @@
     }
 
     function switchProfile(profileId) {
+      // Save current profile before switching
+      saveData();
+
       currentProfile = profileId;
       allData.currentProfile = profileId;
       data = allData.profiles[profileId];
-      saveData();
-      init();
+
+      // Render without calling init to avoid checkNewDay
+      renderProfiles();
+      renderTasks();
+      updateStats();
+      renderBadges();
     }
 
     function renderTasks() {
